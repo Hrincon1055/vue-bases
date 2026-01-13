@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1>Batman quote {{totalQuotes}}</h1>
+      <input
+        type="text"
+        placeholder="Add quote"
+        @keyup.enter="addQuote"
+        v-model="newQuote" />
+      <br />
+      <br />
+      <button @click="toggleAuthor">Toggle Author</button>
+      <button @click="showAuthor = !showAuthor">Toggle Author</button>
+      <br />
+      <!-- <button @click="addQuote">Add Quote</button> -->
+      <hr />
+      <ul>
+        <li v-for="({quote, author}, index) in quotes">
+          <h3>{{index +1 }} - {{ quote }}</h3>
+          <!-- <blockquote v-if="showAuthor">{{ author }}</blockquote> -->
+          <blockquote v-show="showAuthor">{{ author }}</blockquote>
+        </li>
+      </ul>
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
